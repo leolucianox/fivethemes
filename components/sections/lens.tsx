@@ -18,7 +18,7 @@ export function Lens() {
   return (
     <section
       id="lens"
-      className="snap-section relative flex min-h-screen flex-col justify-center bg-[#111110] py-20 text-white md:py-24"
+      className="snap-section relative flex min-h-screen flex-col justify-center bg-[var(--color-feature)] py-20 text-white md:py-24"
     >
       <div className="mx-auto w-full max-w-[1680px] px-5 md:px-10">
         {/* Header */}

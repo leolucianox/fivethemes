@@ -22,10 +22,10 @@ function WorkCard({ work, onOpen }: { work: Work; onOpen: () => void }) {
         </span>
       </div>
 
-      <h5 className="mt-3 text-sm font-semibold uppercase tracking-[0.04em] transition-colors duration-300 group-hover:text-black/40">
+      <h5 className="mt-3 text-sm font-semibold uppercase tracking-[0.04em] transition-colors duration-300 group-hover:text-ink/40">
         {work.title}
       </h5>
-      <div className="mt-0.5 text-[11px] uppercase tracking-[0.08em] text-black/45">
+      <div className="mt-0.5 text-[11px] uppercase tracking-[0.08em] text-ink/45">
         {work.caption}
       </div>
     </button>

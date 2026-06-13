@@ -7,20 +7,27 @@ import { Wordmark } from "@/components/brand";
 import { RollText } from "@/components/ui/roll-text";
 import { LangToggle } from "@/components/ui/lang-toggle";
 import { useContent } from "@/lib/i18n";
+import { usePreset } from "@/lib/preset";
 import { cn } from "@/lib/cn";
+import type { Theme } from "@/lib/content-types";
 
 /**
- * Hand-drawn "pen stroke" underline marking the page currently being viewed.
- * Rust-coloured (the contact section's background). Height/position use `em` so
- * it scales with the link size on every resolution.
+ * Active-page underline. The shape is chosen per preset (theme.underline) to
+ * match its display font — a hand-drawn stroke for the handwritten face, a crisp
+ * hairline for serifs, a bold bar for condensed caps, a terminal block for the
+ * technical face, etc. Always drawn in the accent colour; sizing uses `em` so it
+ * scales with the link.
  */
 function ActiveMark({
+  variant,
   strokeWidth = 2.5,
   className,
 }: {
+  variant: Theme["underline"];
   strokeWidth?: number;
   className?: string;
 }) {
+  const accent = "var(--color-accent)";
   return (
     <svg
       aria-hidden
@@ -32,13 +39,51 @@ function ActiveMark({
         className,
       )}
     >
-      <path
-        d="M1.5 6 C 22 2.5, 44 8, 66 5 C 88 2, 105 7.5, 118.5 4.5"
-        stroke="var(--color-rust)"
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        vectorEffect="non-scaling-stroke"
-      />
+      {variant === "draw" && (
+        <path
+          d="M1.5 6 C 22 2.5, 44 8, 66 5 C 88 2, 105 7.5, 118.5 4.5"
+          stroke={accent}
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      )}
+
+      {variant === "line" && (
+        <line
+          x1="1" y1="6" x2="119" y2="6"
+          stroke={accent}
+          strokeWidth={Math.max(strokeWidth - 0.7, 1.3)}
+          vectorEffect="non-scaling-stroke"
+        />
+      )}
+
+      {variant === "bar" && (
+        <rect x="0" y="3.5" width="120" height="4.5" fill={accent} />
+      )}
+
+      {variant === "serif" && (
+        <path
+          d="M1 6 H119 M1 2.5 V9.5 M119 2.5 V9.5"
+          stroke={accent}
+          strokeWidth={Math.max(strokeWidth - 0.8, 1.2)}
+          vectorEffect="non-scaling-stroke"
+        />
+      )}
+
+      {variant === "cursor" && (
+        <>
+          <line
+            x1="1" y1="6.5" x2="104" y2="6.5"
+            stroke={accent}
+            strokeWidth={Math.max(strokeWidth - 0.5, 1.4)}
+            vectorEffect="non-scaling-stroke"
+          />
+          <rect x="109" y="1.5" width="9" height="9" fill={accent}>
+            <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.1s" repeatCount="indefinite" />
+          </rect>
+        </>
+      )}
     </svg>
   );
 }
@@ -51,6 +96,8 @@ export function Navbar() {
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
   const { nav } = useContent();
+  const { preset } = usePreset();
+  const underline = preset.theme.underline;
 
   useEffect(() => {
     lastY.current = window.scrollY;
@@ -95,14 +142,14 @@ export function Navbar() {
                 <a href={item.href} className="leading-none">
                   <span className="relative inline-block">
                     <RollText text={item.label} duration="duration-[450ms]" />
-                    {pathname === item.href && <ActiveMark className="mt-[3px]" />}
+                    {pathname === item.href && <ActiveMark variant={underline} className="mt-[3px]" />}
                   </span>
                 </a>
               </li>
             ))}
           </ul>
 
-          <span className="h-4 w-px bg-black/20" />
+          <span className="h-4 w-px bg-ink/20" />
 
           <LangToggle />
         </nav>
@@ -157,7 +204,7 @@ export function Navbar() {
                     <span className="relative inline-block">
                       {item.label}
                       {pathname === item.href && (
-                        <ActiveMark strokeWidth={4} className="-mt-[0.08em]" />
+                        <ActiveMark variant={underline} strokeWidth={4} className="-mt-[0.08em]" />
                       )}
                     </span>
                   </motion.a>
@@ -165,7 +212,7 @@ export function Navbar() {
               ))}
             </ul>
 
-            <div className="mt-auto flex items-center gap-4 border-t border-black/10 pt-6">
+            <div className="mt-auto flex items-center gap-4 border-t border-ink/10 pt-6">
               <LangToggle />
             </div>
           </motion.div>

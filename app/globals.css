@@ -1,16 +1,22 @@
 @import "tailwindcss";
 
 @theme {
+  /* Body + display faces. Both are preset-overridable (see lib/preset.tsx):
+     a preset can point --font-sans / --font-display at any loaded font var. */
   --font-sans: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-babydoll), "Manrope", ui-sans-serif, system-ui, sans-serif;
 
-  /* Brand palette */
-  --color-base: #f2f2f2;
-  --color-ink: #000000;
-  --color-muted: #8a8a8a;
-  --color-line: #d9d9d9;
-  --color-rust: #8a3a1f;
-  --color-vivid-red: #cf2e2e;
-  --color-orange: #ff6900;
+  /* Theme palette — defaults for the Larissa preset. Every token here is
+     re-set at runtime per active preset, so the same utilities (bg-base,
+     text-ink, text-accent, bg-feature, …) re-skin instantly. */
+  --color-base: #f2f2f2; /* page background */
+  --color-ink: #000000; /* primary text */
+  --color-muted: #8a8a8a; /* secondary text */
+  --color-line: #d9d9d9; /* hairlines */
+  --color-accent: #8a3a1f; /* primary accent */
+  --color-accent-2: #ff6900; /* secondary accent (e.g. "upcoming") */
+  --color-feature: #111110; /* dark feature-band background */
+  --color-feature-ink: #ffffff; /* text on the feature band */
 
   /* Display type scale (clamped, fluid) */
   --text-display: clamp(2.75rem, 7vw, 6.25rem);
@@ -46,16 +52,16 @@ body {
   height: 7px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #000;
+  background: var(--color-ink);
 }
 ::-webkit-scrollbar-track {
-  background: #f2f2f2;
+  background: var(--color-base);
 }
 
 /* Shared display title treatment — set in the Baby Doll handwritten face.
    Titles keep their source casing (Title Case), no forced uppercase. */
 .title-display {
-  font-family: var(--font-babydoll), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-display);
   font-weight: 400;
   line-height: 1.02;
   letter-spacing: 0;
@@ -63,7 +69,7 @@ body {
 }
 
 .title-large {
-  font-family: var(--font-babydoll), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-display);
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: 0;

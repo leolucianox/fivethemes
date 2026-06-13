@@ -15,7 +15,7 @@ export function Booking() {
       className="snap-section flex min-h-screen flex-col justify-center overflow-hidden pb-12"
     >
       {/* Rust headline block */}
-      <div className="bg-[var(--color-rust)] px-5 pb-40 pt-24 text-center text-white md:pb-48 md:pt-28">
+      <div className="bg-[var(--color-accent)] px-5 pb-40 pt-24 text-center text-white md:pb-48 md:pt-28">
         <motion.h5
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}

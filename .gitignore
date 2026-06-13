@@ -39,3 +39,6 @@ yarn-error.log*
 
 # local reference material (source photos & scraped html/css — not needed to build)
 /refs/
+
+# ad-hoc preset screenshots from scripts/shot.mjs
+/scripts/shots/

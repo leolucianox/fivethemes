@@ -19,7 +19,7 @@ export function PhotoStrip() {
   }));
 
   return (
-    <section className="bg-[#111110] py-16 text-white md:py-20">
+    <section className="bg-[var(--color-feature)] py-16 text-white md:py-20">
       <div className="mx-auto max-w-[1680px] px-5 md:px-10">
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
           {lens.photos.map((pho, i) => (

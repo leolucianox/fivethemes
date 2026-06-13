@@ -68,7 +68,7 @@ export function About({
 
           {/* Right — bio (top-aligned with the image) + thumbnails */}
           <div className="flex flex-col md:pl-8">
-            <div className="space-y-5 text-[13px] font-medium uppercase leading-[1.7] tracking-[0.02em] text-black/75">
+            <div className="space-y-5 text-[13px] font-medium uppercase leading-[1.7] tracking-[0.02em] text-ink/75">
               {paragraphs.map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
@@ -88,7 +88,7 @@ export function About({
                   aria-label={`Ver imagem ${i + 1}`}
                   className={cn(
                     "relative overflow-hidden transition-all duration-300",
-                    active === i ? "opacity-100 ring-2 ring-black" : "opacity-55 hover:opacity-85",
+                    active === i ? "opacity-100 ring-2 ring-ink" : "opacity-55 hover:opacity-85",
                   )}
                   style={{ aspectRatio: "1 / 1" }}
                 >

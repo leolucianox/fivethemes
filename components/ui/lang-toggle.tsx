@@ -11,7 +11,7 @@ export function LangToggle({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "inline-flex items-center rounded-full border border-black/25 p-0.5 text-[11px] font-semibold uppercase tracking-[0.12em]",
+        "inline-flex items-center rounded-full border border-ink/25 p-0.5 text-[11px] font-semibold uppercase tracking-[0.12em]",
         className,
       )}
     >
@@ -22,7 +22,7 @@ export function LangToggle({ className }: { className?: string }) {
           aria-pressed={lang === opt}
           className={cn(
             "rounded-full px-2.5 py-1 transition-colors duration-300",
-            lang === opt ? "bg-black text-base" : "text-black/45 hover:text-black/80",
+            lang === opt ? "bg-ink text-base" : "text-ink/45 hover:text-ink/80",
           )}
         >
           {opt}

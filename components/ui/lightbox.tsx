@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, ImageOff } from "lucide-react";
 
 export type LightboxItem = { img: string; title?: string; caption?: string };
 
@@ -33,6 +33,9 @@ export function Lightbox({
   onIndex: (i: number) => void;
 }) {
   const open = index !== null;
+  // Track sources that fail to load so we can show a neutral slate instead of a
+  // broken-image icon (lets presets ship before their photos exist).
+  const [failed, setFailed] = useState<Record<string, boolean>>({});
 
   const go = useCallback(
     (dir: number) => {
@@ -87,24 +90,44 @@ export function Lightbox({
           {/* image */}
           <div className="relative flex flex-1 items-center justify-center overflow-hidden px-4 pb-4">
             <AnimatePresence mode="wait">
-              <motion.img
-                key={index}
-                src={current.img}
-                alt={current.title ?? ""}
-                onClick={(e) => e.stopPropagation()}
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.18}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x < -80) go(1);
-                  else if (info.offset.x > 80) go(-1);
-                }}
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.99 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="max-h-full max-w-full cursor-grab touch-pan-y object-contain shadow-2xl active:cursor-grabbing"
-              />
+              {failed[current.img] || !current.img ? (
+                <motion.div
+                  key={`slate-${index}`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="flex aspect-[4/5] w-full max-w-[min(80vw,520px)] flex-col items-center justify-center gap-3 rounded-sm bg-white/[0.04] text-white/30"
+                >
+                  <ImageOff className="size-8" strokeWidth={1.25} />
+                  <span className="text-[10px] uppercase tracking-[0.14em]">
+                    {current.title ?? "Image"}
+                  </span>
+                </motion.div>
+              ) : (
+                <motion.img
+                  key={index}
+                  src={current.img}
+                  alt={current.title ?? ""}
+                  onError={() =>
+                    setFailed((f) => ({ ...f, [current.img]: true }))
+                  }
+                  onClick={(e) => e.stopPropagation()}
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.18}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.x < -80) go(1);
+                    else if (info.offset.x > 80) go(-1);
+                  }}
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.99 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="max-h-full max-w-full cursor-grab touch-pan-y object-contain shadow-2xl active:cursor-grabbing"
+                />
+              )}
             </AnimatePresence>
 
             {/* arrows (desktop) */}

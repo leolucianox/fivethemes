@@ -37,7 +37,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="max-w-[17rem] text-[11px] font-semibold uppercase leading-[1.6] tracking-[0.06em] text-black/70"
+            className="max-w-[17rem] text-[11px] font-semibold uppercase leading-[1.6] tracking-[0.06em] text-ink/70"
           >
             {hero.intro}
           </motion.h6>
@@ -63,11 +63,11 @@ export function Hero() {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <a
             href="#styles"
-            className="group hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-black/70 md:inline-flex"
+            className="group hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/70 md:inline-flex"
           >
             <span className="relative flex size-2">
-              <span className="absolute inset-0 animate-ping rounded-full bg-black/40" />
-              <span className="relative size-2 rounded-full bg-black" />
+              <span className="absolute inset-0 animate-ping rounded-full bg-ink/40" />
+              <span className="relative size-2 rounded-full bg-ink" />
             </span>
             {hero.scroll}
           </a>

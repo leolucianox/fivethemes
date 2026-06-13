@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { getContent, type Lang } from "@/lib/data";
+import { usePreset } from "@/lib/preset";
+import type { Lang } from "@/lib/content-types";
 
 type LanguageState = {
   lang: Lang;
@@ -42,10 +43,11 @@ export function useLang() {
   return ctx;
 }
 
-/** Localized content for the active language. */
+/** Localized content for the active language and the active preset. */
 export function useContent() {
   const { lang } = useLang();
-  return getContent(lang);
+  const { preset } = usePreset();
+  return preset.content(lang);
 }
 
 export type { Lang };

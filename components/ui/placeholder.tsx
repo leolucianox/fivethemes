@@ -1,9 +1,14 @@
+"use client";
+
+import { useState } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Image holder. Renders a real photo when `src` is provided, falling back to a
+ * Image holder. Renders a real photo when `src` resolves, falling back to a
  * neutral toned block (with a faint diagonal sheen) so layout/ratio stay intact
- * even if a remote image fails to load.
+ * even if the image is missing or fails to load. The graceful fallback also lets
+ * presets ship without their own photos yet — the toned block reads as an
+ * intentional "image goes here" slot rather than a broken-image icon.
  */
 export function Placeholder({
   tone = "#cfcfcf",
@@ -22,6 +27,9 @@ export function Placeholder({
   rounded?: boolean;
   children?: React.ReactNode;
 }) {
+  const [failed, setFailed] = useState(false);
+  const showImage = Boolean(src) && !failed;
+
   return (
     <div
       className={cn(
@@ -34,12 +42,13 @@ export function Placeholder({
         aspectRatio: ratio,
       }}
     >
-      {src ? (
+      {showImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={src}
           alt={alt}
           loading="lazy"
+          onError={() => setFailed(true)}
           className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (

@@ -60,11 +60,11 @@ export function TattooStyles() {
           </div>
 
           {/* Rows */}
-          <ul className="border-t border-black/15">
+          <ul className="border-t border-ink/15">
             {tattooStyles.map((s, i) => {
               const active = previewIndex === i;
               return (
-                <li key={s.no} ref={setItemRef(i)} className="border-b border-black/15">
+                <li key={s.no} ref={setItemRef(i)} className="border-b border-ink/15">
                   <a
                     href={s.href ?? "#work"}
                     className="group grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-2 md:py-2.5"
@@ -72,7 +72,7 @@ export function TattooStyles() {
                   >
                     <span
                       className={cn(
-                        "justify-self-start text-[11px] font-semibold tracking-[0.08em] text-black/70 transition-opacity duration-300 group-hover:opacity-40",
+                        "justify-self-start text-[11px] font-semibold tracking-[0.08em] text-ink/70 transition-opacity duration-300 group-hover:opacity-40",
                         isMobile && previewIndex !== null && !active && "opacity-40",
                       )}
                     >
@@ -84,8 +84,8 @@ export function TattooStyles() {
                         // No `title-large` here: its line-height:1.05 would win over the
                         // utility below and clip descenders (g, ç) inside RollText's
                         // overflow box. We set the Manrope face + a roomy line-height here.
-                        "justify-self-center text-center text-[clamp(1.5rem,3.8vw,2.7rem)] leading-[1.35] transition-colors duration-300 group-hover:text-black/25",
-                        isMobile && previewIndex !== null && !active && "text-black/30",
+                        "justify-self-center text-center text-[clamp(1.5rem,3.8vw,2.7rem)] leading-[1.35] transition-colors duration-300 group-hover:text-ink/25",
+                        isMobile && previewIndex !== null && !active && "text-ink/30",
                       )}
                       // Style names keep the original Manrope face (not Baby Doll)
                       style={{
@@ -99,7 +99,7 @@ export function TattooStyles() {
 
                     <span
                       className={cn(
-                        "justify-self-end whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.1em] text-black/55 transition-opacity duration-300 group-hover:opacity-40",
+                        "justify-self-end whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.1em] text-ink/55 transition-opacity duration-300 group-hover:opacity-40",
                         isMobile && previewIndex !== null && !active && "opacity-40",
                       )}
                     >

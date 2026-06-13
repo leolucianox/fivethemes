@@ -34,7 +34,7 @@ export function Travels() {
   return (
     <section
       id="travels"
-      className="snap-section flex min-h-screen flex-col justify-center bg-[#111110] py-20 text-white md:py-24"
+      className="snap-section flex min-h-screen flex-col justify-center bg-[var(--color-feature)] py-20 text-white md:py-24"
     >
       <div className="mx-auto w-full max-w-[1680px] px-5 md:px-10">
         {/* Header */}
@@ -59,7 +59,7 @@ export function Travels() {
               className={cn(
                 "rounded-full border px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors duration-300",
                 filter === f.id
-                  ? "border-white bg-white text-[#111110]"
+                  ? "border-white bg-white text-[var(--color-feature)]"
                   : "border-white/20 text-white/70 hover:border-white/50",
               )}
             >
@@ -88,8 +88,8 @@ export function Travels() {
                     className={cn(
                       "mb-3 inline-block rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em]",
                       active.type === "future"
-                        ? "bg-[var(--color-rust)] text-white"
-                        : "bg-white text-[#111110]",
+                        ? "bg-[var(--color-accent)] text-white"
+                        : "bg-white text-[var(--color-feature)]",
                     )}
                   >
                     {active.type === "future" ? travels.futureTag : travels.pastTag} · {active.year}
@@ -135,7 +135,7 @@ export function Travels() {
                     <span
                       className={cn(
                         "flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.12em]",
-                        c.type === "future" ? "text-[var(--color-orange)]" : "text-white/50",
+                        c.type === "future" ? "text-[var(--color-accent-2)]" : "text-white/50",
                       )}
                     >
                       {c.type === "future" ? travels.futureTag : travels.pastTag}
